@@ -1,0 +1,51 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical"
+    android:background="#FFFFFF"
+    android:padding="8dp">
+
+    <!-- Текущий путь сверху -->
+    <TextView 
+        android:id="@+id/tvCurrentPath" 
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content" 
+        android:text="/sdcard" 
+        android:textColor="#444444"
+        android:textSize="14sp" 
+        android:textStyle="italic" 
+        android:layout_marginBottom="8dp"/>
+
+    <!-- Список файлов -->
+    <ListView 
+        android:id="@+id/listView" 
+        android:layout_width="match_parent"
+        android:layout_height="0dp" 
+        android:layout_weight="1"
+        android:cacheColorHint="#00000000"/>
+
+    <!-- Панель управления действиями с измененным порядком кнопок -->
+    <LinearLayout 
+        android:id="@+id/layoutActionButtons" 
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content" 
+        android:orientation="horizontal"
+        android:layout_marginTop="8dp">
+
+        <Button 
+            android:id="@+id/btnConfirmSelection" 
+            android:layout_width="0dp"
+            android:layout_height="wrap_content" 
+            android:layout_weight="1" 
+            android:text="Выбрать эту папку"/>
+
+        <Button 
+            android:id="@+id/btnCancel" 
+            android:layout_width="0dp"
+            android:layout_height="wrap_content" 
+            android:layout_weight="1" 
+            android:text="Отмена"/>
+            
+    </LinearLayout>
+</LinearLayout>

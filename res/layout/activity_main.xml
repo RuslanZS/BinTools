@@ -1,0 +1,174 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="#FFFFFF">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:padding="16dp">
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_gravity="center_horizontal"
+            android:text="Bin Tools Converter"
+            android:textSize="24sp"
+            android:textStyle="bold"
+            android:textColor="#000000"
+            android:layout_marginBottom="16dp"/>
+
+        <!-- ================= СЕКЦИЯ 1: BIN -> TXT (HEX) ================= -->
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="1. Конвертация (Бинарный файл -> TXT)"
+            android:textStyle="bold"
+            android:textColor="#000000"
+            android:textSize="14sp"/>
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:background="@drawable/block_background"
+            android:padding="12dp"
+            android:layout_marginTop="6dp"
+            android:layout_marginBottom="16dp">
+
+            <Button
+                android:id="@+id/btnSelectBinSource"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="Выбрать бинарный файл"/>
+
+            <TextView
+                android:id="@+id/tvSelectedBinSource"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="Файл не выбран"
+                android:textColor="#666666"
+                android:textSize="13sp"
+                android:layout_marginTop="4dp"
+                android:layout_marginBottom="12dp"/>
+
+            <Button
+                android:id="@+id/btnSelectTxtOutDir"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="Выбрать папку для сохранения .txt"/>
+
+            <TextView
+                android:id="@+id/tvSelectedTxtOutDir"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="Папка не выбрана"
+                android:textColor="#666666"
+                android:textSize="13sp"
+                android:layout_marginTop="4dp"/>
+        </LinearLayout>
+
+        <!-- ================= СЕКЦИЯ 2: TXT (HEX) -> BIN ================= -->
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="2. Обратная конвертация (TXT -> Бинарный файл)"
+            android:textStyle="bold"
+            android:textColor="#000000"
+            android:textSize="14sp"/>
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:background="@drawable/block_background"
+            android:padding="12dp"
+            android:layout_marginTop="6dp"
+            android:layout_marginBottom="16dp">
+
+            <Button
+                android:id="@+id/btnSelectTxtSource"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="Выбрать .txt (hex.txt) файл"/>
+
+            <TextView
+                android:id="@+id/tvSelectedTxtSource"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="Файл не выбран"
+                android:textColor="#666666"
+                android:textSize="13sp"
+                android:layout_marginTop="4dp"
+                android:layout_marginBottom="12dp"/>
+
+            <Button
+                android:id="@+id/btnSelectBinOutDir"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="Выбрать папку для сохранения .bin"/>
+
+            <TextView
+                android:id="@+id/tvSelectedBinOutDir"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="Папка не выбрана"
+                android:textColor="#666666"
+                android:textSize="13sp"
+                android:layout_marginTop="4dp"/>
+        </LinearLayout>
+
+        <!-- ================= ОБЩАЯ КНОПКА ЗАПУСКА ================= -->
+        <Button
+            android:id="@+id/btnConvert"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="Конвертировать"
+            android:textSize="16sp"
+            android:textStyle="bold"
+            android:layout_marginBottom="16dp"
+            android:enabled="false"/>
+
+        <!-- ================= СЕКЦИЯ ПРОГРЕССА И ЛОГА ================= -->
+        <LinearLayout
+            android:id="@+id/layoutProgress"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:visibility="gone"
+            android:layout_marginBottom="12dp">
+
+            <!-- Стандартный горизонтальный прогресс-бар системы Android -->
+            <ProgressBar
+                android:id="@+id/progressBar"
+                style="?android:attr/progressBarStyleHorizontal"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:max="100"/>
+
+            <TextView
+                android:id="@+id/tvStatus"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_gravity="center_horizontal"
+                android:text="Обработка..."
+                android:textColor="#000000"
+                android:textSize="14sp"/>
+        </LinearLayout>
+
+        <TextView
+            android:id="@+id/tvConsoleLog"
+            android:layout_width="match_parent"
+            android:layout_height="120dp"
+            android:background="@android:drawable/editbox_background_normal"
+            android:padding="6dp"
+            android:typeface="monospace"
+            android:text="Лог программы..."
+            android:textColor="#333333"
+            android:textSize="11sp"
+            android:scrollbars="vertical"/>
+
+    </LinearLayout>
+</ScrollView>

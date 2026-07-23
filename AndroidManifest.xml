@@ -1,0 +1,48 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+    package="com.gametools.bintools"
+    android:versionCode="1"
+    android:versionName="1.0">
+
+    <!-- Поддержка старых экранов (важно для Android 2.3, где были маленькие дисплеи) -->
+    <supports-screens 
+        android:smallScreens="true"
+        android:normalScreens="true"
+        android:largeScreens="true"
+        android:xlargeScreens="true"
+        android:anyDensity="true" />
+	
+	<uses-sdk
+        android:minSdkVersion="9"
+        android:targetSdkVersion="26" />
+	
+    <!-- Разрешения на чтение и запись на карту памяти (внешний накопитель) -->
+    <uses-permission android:name="android.permission.WRITE_EXTERNAL_STORAGE" />
+    <uses-permission android:name="android.permission.READ_EXTERNAL_STORAGE" />
+
+    <!-- Настройка приложения. Тема Theme.NoTitleBar уберет старый синий/серый заголовок -->
+    <application
+        android:allowBackup="true"
+        android:icon="@drawable/ic_bintool"
+        android:label="Bin Tools"
+        android:theme="@android:style/Theme.NoTitleBar">
+
+        <!-- Главный экран приложения -->
+        <activity
+            android:name=".MainActivity"
+            android:label="Bin Tools"
+            android:configChanges="orientation|screenSize|keyboardHidden">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity>
+
+        <!-- Встроенный файловый менеджер (если вы захотите сделать свой выбор файлов) -->
+        <activity 
+            android:name=".FilePickerActivity"
+            android:label="Выбор файла" />
+
+    </application>
+
+</manifest>
